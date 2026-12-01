@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e4ede6"/>
+  <circle cx="330" cy="62" r="70" fill="#d6e5da"/>
+  <circle cx="60" cy="250" r="56" fill="#efe4d2"/>
+  <!-- balão maior -->
+  <path d="M70 70h170a38 38 0 0 1 38 38v40a38 38 0 0 1-38 38H128l-34 28 6-28h-30a38 38 0 0 1-38-38v-40a38 38 0 0 1 38-38Z" fill="#2f6b52"/>
+  <circle cx="118" cy="128" r="9" fill="#f6f1e8"/><circle cx="155" cy="128" r="9" fill="#f6f1e8"/><circle cx="192" cy="128" r="9" fill="#f6f1e8"/>
+  <!-- balão menor -->
+  <path d="M206 168h118a32 32 0 0 1 32 32v12a32 32 0 0 1-32 32h-14l4 24-30-24h-78a32 32 0 0 1-32-32v-12a32 32 0 0 1 32-32Z" fill="#f2cba8"/>
+  <rect x="198" y="196" width="104" height="9" rx="4.5" fill="#1c2626" opacity=".55"/>
+  <rect x="198" y="216" width="70" height="9" rx="4.5" fill="#1c2626" opacity=".3"/>
+  <!-- coração -->
+  <path d="M318 112c-8-14-30-8-26 9 3 12 26 26 26 26s23-14 26-26c4-17-18-23-26-9Z" fill="#e8b44c"/>
+  <circle cx="44" cy="50" r="5" fill="#e8b44c"/><circle cx="364" cy="262" r="4" fill="#2f6b52" opacity=".5"/>
+</svg>

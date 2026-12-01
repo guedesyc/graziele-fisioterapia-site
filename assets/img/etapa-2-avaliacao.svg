@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f1e6d6"/>
+  <ellipse cx="170" cy="250" rx="160" ry="34" fill="#dfe9e1"/>
+  <!-- argolas de empilhar -->
+  <rect x="88" y="232" width="84" height="14" rx="7" fill="#1c2626" opacity=".75"/>
+  <rect x="125" y="96" width="10" height="140" rx="5" fill="#1c2626" opacity=".75"/>
+  <ellipse cx="130" cy="214" rx="48" ry="18" fill="#2f6b52"/>
+  <ellipse cx="130" cy="182" rx="40" ry="16" fill="#f2cba8"/>
+  <ellipse cx="130" cy="153" rx="32" ry="14" fill="#e8b44c"/>
+  <ellipse cx="130" cy="128" rx="24" ry="12" fill="#8fbfa6"/>
+  <circle cx="130" cy="98" r="10" fill="#2f6b52"/>
+  <!-- bola -->
+  <circle cx="222" cy="222" r="30" fill="#e8b44c"/>
+  <path d="M194 214c18-8 38-8 56 4M206 245c6-18 18-34 36-46" fill="none" stroke="#f6f1e8" stroke-width="5" stroke-linecap="round"/>
+  <!-- prancheta -->
+  <rect x="262" y="58" width="104" height="140" rx="12" fill="#f8f4ec"/>
+  <rect x="292" y="48" width="44" height="20" rx="8" fill="#2f6b52"/>
+  <g fill="none" stroke="#2f6b52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 96l7 7 12-14"/><path d="M280 128l7 7 12-14"/><path d="M280 160l7 7 12-14"/>
+  </g>
+  <g fill="#1c2626" opacity=".35"><rect x="310" y="92" width="40" height="8" rx="4"/><rect x="310" y="124" width="34" height="8" rx="4"/><rect x="310" y="156" width="40" height="8" rx="4"/></g>
+  <circle cx="44" cy="60" r="6" fill="#2f6b52" opacity=".5"/><circle cx="210" cy="70" r="5" fill="#f2cba8"/>
+</svg>

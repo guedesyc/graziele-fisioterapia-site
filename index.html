@@ -44,7 +44,7 @@
     <!-- ─────────────── HERO ─────────────── -->
     <section class="hero" id="topo" aria-labelledby="hero-title">
       <div class="hero__copy">
-        <p class="eyebrow" data-hero="0"><span class="dot" aria-hidden="true"></span>Fisioterapia Pediátrica · Salvador&nbsp;–&nbsp;BA</p>
+        <p class="eyebrow" data-hero="0"><span class="dot" aria-hidden="true"></span>Fisioterapia Pediátrica · <span style="white-space:nowrap">Salvador – BA</span></p>
         <h1 id="hero-title" class="display" data-hero="1">
           Cuidar do movimento desde os primeiros <em>passos</em>.
         </h1>
@@ -62,12 +62,11 @@
         <p class="readout" data-hero="4" aria-hidden="true">Salvador · <span data-clock>--:--</span> · Atendimento infantil</p>
       </div>
 
-      <!-- ESPAÇO DE MÍDIA: troque o <div class="slot"> por
-           <img class="media" src="assets/img/hero.jpg" alt="Graziele brincando com um bebê durante a sessão" width="1200" height="1500" /> -->
       <div class="hero__media" data-hero="2">
-        <div class="slot slot--portrait" role="img" aria-label="Espaço reservado para foto da Graziele">
-          <span class="slot__label">Foto · Graziele com um bebê · 4:5</span>
-        </div>
+        <picture>
+          <source srcset="assets/img/graziele-hero.webp" type="image/webp" />
+          <img class="media" src="assets/img/graziele-hero.jpg" alt="Graziele Leite, fisioterapeuta pediátrica, sorrindo de jaleco branco em frente a uma porta verde" width="1000" height="1250" fetchpriority="high" />
+        </picture>
       </div>
     </section>
 
@@ -122,6 +121,13 @@
         </div>
 
         <div class="stage__foot">
+          <!-- Ilustrações das etapas: troque os arquivos em assets/img/etapa-*.svg (ou por .webp feitos no Canva, 4:3) -->
+          <div class="art" aria-hidden="true">
+            <img src="assets/img/etapa-1-conversa.svg" alt="" width="400" height="300" class="is-on" />
+            <img src="assets/img/etapa-2-avaliacao.svg" alt="" width="400" height="300" loading="lazy" />
+            <img src="assets/img/etapa-3-plano.svg" alt="" width="400" height="300" loading="lazy" />
+            <img src="assets/img/etapa-4-acompanhamento.svg" alt="" width="400" height="300" loading="lazy" />
+          </div>
           <p class="readout" aria-live="off">Etapa <span data-step-n>01</span> / 04</p>
           <div class="step" aria-live="polite">
             <h3 class="step__title" data-step-title>Primeira conversa</h3>
@@ -142,12 +148,11 @@
 
     <!-- ─────────────── SOBRE ─────────────── -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title">
-      <!-- ESPAÇO DE MÍDIA: troque por
-           <img class="media" src="assets/img/graziele.jpg" alt="Retrato de Graziele Leite, fisioterapeuta pediátrica" width="1000" height="1250" /> -->
       <div class="about__media" data-reveal>
-        <div class="slot slot--portrait" role="img" aria-label="Espaço reservado para retrato da Graziele">
-          <span class="slot__label">Retrato · Graziele · 4:5</span>
-        </div>
+        <picture>
+          <source srcset="assets/img/graziele-sobre.webp" type="image/webp" />
+          <img class="media" src="assets/img/graziele-sobre.jpg" alt="Graziele Leite segurando o livro Fisioterapia Respiratória Pediátrica" width="1000" height="1250" loading="lazy" />
+        </picture>
       </div>
 
       <div class="about__copy">
@@ -255,6 +260,7 @@
 
       <footer class="footer">
         <span>© <span data-year>2026</span> Graziele Leite · Fisioterapia Pediátrica</span>
+        <span>Fotos: Fábrica de Imagem</span>
         <span>CREFITO-7 · <span class="placeholder placeholder--light">nº a preencher</span></span>
       </footer>
     </section>

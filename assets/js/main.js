@@ -122,6 +122,7 @@
   const stepTitle = stage.querySelector('[data-step-title]');
   const stepBody = stage.querySelector('[data-step-body]');
   const bars = [...stage.querySelectorAll('.bars li')];
+  const arts = [...stage.querySelectorAll('.art img')];
   const NS = 'http://www.w3.org/2000/svg';
 
   // pontos em frações da área: início + 4 marcos
@@ -216,6 +217,7 @@
       stepTitle.textContent = STEPS[active].title;
       stepBody.textContent = STEPS[active].body;
       bars.forEach((b, i) => b.classList.toggle('is-on', i <= active));
+      arts.forEach((img, i) => img.classList.toggle('is-on', i === active));
     }
   }
 

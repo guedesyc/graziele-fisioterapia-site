@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e4ede6"/>
+  <circle cx="80" cy="70" r="60" fill="#d6e5da"/>
+  <!-- degraus -->
+  <rect x="40" y="226" width="80" height="54" rx="10" fill="#8fbfa6"/>
+  <rect x="120" y="186" width="80" height="94" rx="10" fill="#5f9a7c"/>
+  <rect x="200" y="142" width="80" height="138" rx="10" fill="#2f6b52"/>
+  <rect x="280" y="96" width="80" height="184" rx="10" fill="#244f3e"/>
+  <!-- pegadas -->
+  <g fill="#f2cba8">
+    <g transform="translate(72 206) rotate(-12)"><ellipse rx="8" ry="12"/><circle cx="-5" cy="-16" r="2.6"/><circle cx="0" cy="-18" r="2.8"/><circle cx="5" cy="-16" r="2.6"/></g>
+    <g transform="translate(154 166) rotate(10)"><ellipse rx="8" ry="12"/><circle cx="-5" cy="-16" r="2.6"/><circle cx="0" cy="-18" r="2.8"/><circle cx="5" cy="-16" r="2.6"/></g>
+    <g transform="translate(234 122) rotate(-12)"><ellipse rx="8" ry="12"/><circle cx="-5" cy="-16" r="2.6"/><circle cx="0" cy="-18" r="2.8"/><circle cx="5" cy="-16" r="2.6"/></g>
+  </g>
+  <!-- bandeira -->
+  <rect x="318" y="32" width="5" height="66" rx="2.5" fill="#1c2626" opacity=".75"/>
+  <path d="M323 34h42l-10 14 10 14h-42Z" fill="#e8b44c"/>
+  <!-- brilhos -->
+  <g fill="#e8b44c">
+    <path d="M190 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>
+    <path d="M262 46l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z"/>
+  </g>
+  <circle cx="140" cy="110" r="5" fill="#2f6b52" opacity=".5"/>
+</svg>
