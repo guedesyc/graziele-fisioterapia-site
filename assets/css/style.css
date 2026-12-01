@@ -322,7 +322,7 @@ em {
 .faq details p { padding: 0 0 26px; max-width: 46em; color: var(--ink-soft); }
 
 /* ---------- processo: pinned stage ---------- */
-.stage { position: relative; height: 420svh; }
+.stage { position: relative; height: 500svh; }
 .stage__pin {
   position: sticky; top: 0; height: 100svh;
   overflow: hidden;
@@ -369,7 +369,7 @@ em {
 .bars li { width: 30px; height: 4px; border-radius: 4px; background: var(--line); transition: background-color 300ms; }
 .bars li.is-on { background: var(--accent); }
 @media (max-width: 760px) {
-  .stage { height: 460svh; }
+  .stage { height: 540svh; }
   .stage__foot {
     grid-template-columns: 104px 1fr; gap: 8px 16px;
     grid-template-areas: "art readout" "art bars" "step step";

@@ -19,6 +19,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const range = (v, a, b) => clamp((v - a) / (b - a));
   const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+  const smoothstep = (t) => t * t * (3 - 2 * t);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
 
@@ -109,7 +110,7 @@
 
   /* ---------- a trilha (o momento do scroll) ----------
      0.00–0.06  chega: título no lugar, trilha fantasma visível
-     0.06–0.92  quatro trechos se desenham, um por etapa; a etapa ativa troca o texto
+     0.06–0.92  quatro trechos se desenham, com uma pausa no passo 2 (ver HOLD abaixo)
      0.92–1.00  segura com tudo desenhado antes de soltar */
   const WINDOW = [0.06, 0.92];
   const stage = document.querySelector('#processo');
@@ -181,15 +182,21 @@
       label.textContent = STEPS[i].label;
       if (wide) {
         const last = i === STEPS.length - 1;
-        const above = y > h * 0.5 && !last;
+        const above = y < h * 0.5 && !last; // pontos altos: rótulo em cima; baixos: embaixo
         label.setAttribute('y', above ? -30 : 38);
         label.setAttribute('text-anchor', i === STEPS.length - 1 ? 'end' : 'middle');
         if (i === STEPS.length - 1) label.setAttribute('x', 15);
       } else {
-        const right = x < w * 0.5;
-        label.setAttribute('x', right ? 26 : -26);
-        label.setAttribute('y', 4);
-        label.setAttribute('text-anchor', right ? 'start' : 'end');
+        // no celular: marcos da direita com rótulo à esquerda; os da esquerda com rótulo embaixo
+        const leftSide = x < w * 0.5;
+        const lastMark = i === STEPS.length - 1;
+        if (lastMark) {
+          label.setAttribute('x', 26); label.setAttribute('y', 4); label.setAttribute('text-anchor', 'start');
+        } else {
+          label.setAttribute('x', leftSide ? -14 : -26);
+          label.setAttribute('y', leftSide ? 36 : 4);
+          label.setAttribute('text-anchor', leftSide ? 'start' : 'end');
+        }
       }
       g.appendChild(label);
       gMarks.appendChild(g);
@@ -200,15 +207,41 @@
   }
 
 
-  /* ---------- o bebê: segue a linha, inclina na curva, vira de lado e engatinha ---------- */
+  /* ---------- o bebê ----------
+     engatinha do início até o passo 2 · senta e bate palminhas no passo 2 ·
+     levanta e segue andando pelos passos 3 e 4.
+     Em progresso da trilha (q, 0–1):
+       0.00–0.42  engatinha (u 0 → 2)
+       0.40–0.44  transição: engatinhando → sentado
+       0.44–0.50  sentado, palminhas (a trilha pausa em u = 2)
+       0.50–0.56  levanta (sentado → em pé)
+       0.56–1.00  anda (u 2 → 4) */
+  const HOLD = [0.42, 0.56];
+  const SEAT = 2.22; // senta logo depois do círculo 02, sem cobri-lo
+  const POSES = {};
+  rider.querySelectorAll('[data-pose]').forEach((g) => { POSES[g.dataset.pose] = g; });
   const babyLimbs = {};
   rider.querySelectorAll('[data-limb]').forEach((g) => { babyLimbs[g.dataset.limb] = g; });
-  const babyBody = rider.querySelector('[data-baby]');
-  const HIPS = { 'leg-f': [-10, -15], 'leg-b': [-13, -15], 'arm-f': [16, -20], 'arm-b': [12, -20] };
+  const PIVOT = {
+    'leg-f': [-10, -15], 'leg-b': [-13, -15], 'arm-f': [16, -20], 'arm-b': [12, -20],
+    's-arm-f': [4, -33], 's-arm-b': [2, -33],
+    'w-leg-f': [0, -22], 'w-leg-b': [0, -22], 'w-arm-f': [2, -42], 'w-arm-b': [1, -42],
+  };
   let babyScale = 1;
   let babyDir = 1;
+  const limb = (name, deg) => {
+    const [x, y] = PIVOT[name];
+    babyLimbs[name].setAttribute('transform', `rotate(${deg.toFixed(2)} ${x} ${y})`);
+  };
 
-  function placeBaby(path, k, u) {
+  /** progresso da trilha → posição u (0–4), com a pausa no passo 2 */
+  function trailU(q) {
+    if (q < HOLD[0]) return (q / HOLD[0]) * SEAT;
+    if (q < HOLD[1]) return SEAT;
+    return SEAT + ((q - HOLD[1]) / (1 - HOLD[1])) * (4 - SEAT);
+  }
+
+  function placeBaby(path, k, u, q) {
     const len = path.getTotalLength();
     const at = len * k;
     const pt = path.getPointAtLength(at);
@@ -216,29 +249,61 @@
     const b = path.getPointAtLength(Math.min(len, at + 2));
     const dx = b.x - a.x;
     const dy = b.y - a.y;
-    if (Math.abs(dx) > 0.3) babyDir = dx >= 0 ? 1 : -1;
-    const ang = clamp((Math.atan2(dy, Math.abs(dx) || 0.001) * 180) / Math.PI, -32, 32);
-    rider.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(${babyDir * babyScale} ${babyScale}) rotate(${ang})`);
-    // passos: o ciclo dos membros acompanha a distância percorrida
-    const phase = u * 9 * Math.PI;
-    const s1 = Math.sin(phase) * 20;
-    const set = (name, deg) => {
-      const [x, y] = HIPS[name];
-      babyLimbs[name].setAttribute('transform', `rotate(${deg} ${x} ${y})`);
-    };
-    set('arm-f', s1); set('leg-b', s1);
-    set('arm-b', -s1); set('leg-f', -s1);
-    babyBody.setAttribute('transform', `translate(0 ${-Math.abs(Math.cos(phase)) * 1.6})`);
+    // vira para onde a trilha vai, exceto enquanto está sentado
+    if (Math.abs(dx) > 0.3 && (q < HOLD[0] || q > HOLD[1])) babyDir = dx >= 0 ? 1 : -1;
+    const slope = (Math.atan2(dy, Math.abs(dx) || 0.001) * 180) / Math.PI;
+
+    // pesos de cada pose
+    const toSit = range(q, HOLD[0] - 0.02, HOLD[0] + 0.02);
+    const toWalk = range(q, 0.5, HOLD[1]);
+    const wCrawl = 1 - toSit;
+    const wSit = toSit * (1 - toWalk);
+    const wWalk = toWalk;
+
+    const ang = q < HOLD[0] ? clamp(slope, -32, 32) * wCrawl : clamp(slope, -6, 6) * wWalk;
+    rider.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(${babyDir * babyScale} ${babyScale}) rotate(${ang.toFixed(2)})`);
+
+    POSES.crawl.setAttribute('opacity', wCrawl.toFixed(3));
+    POSES.sit.setAttribute('opacity', wSit.toFixed(3));
+    POSES.walk.setAttribute('opacity', wWalk.toFixed(3));
+    // ao sentar o corpo "assenta"; ao levantar ele cresce a partir do chão
+    POSES.sit.setAttribute('transform', `scale(1 ${(0.82 + 0.18 * toSit).toFixed(3)})`);
+
+    if (wCrawl > 0.001) {
+      const ph = u * 9 * Math.PI;
+      const s1 = Math.sin(ph) * 20;
+      limb('arm-f', s1); limb('leg-b', s1); limb('arm-b', -s1); limb('leg-f', -s1);
+    }
+    if (wSit > 0.001) {
+      // palminhas enquanto está sentado
+      const h = range(q, HOLD[0], 0.5);
+      const clap = Math.sin(h * Math.PI * 6);
+      limb('s-arm-f', -55 - clap * 22);
+      limb('s-arm-b', -45 + clap * 18);
+    }
+    let bob = 0;
+    if (wWalk > 0.001) {
+      const ph = (u - SEAT) * 12 * Math.PI;
+      const s2 = Math.sin(ph) * 24 * clamp((u - SEAT) * 8);
+      limb('w-leg-f', s2); limb('w-arm-b', s2 * 0.8);
+      limb('w-leg-b', -s2); limb('w-arm-f', -s2 * 0.8);
+      bob = -Math.abs(Math.sin(ph)) * 1.8;
+    }
+    POSES.walk.setAttribute('transform', `translate(0 ${bob.toFixed(2)}) scale(1 ${(0.7 + 0.3 * toWalk).toFixed(3)})`);
   }
 
   function render(p) {
     if (!legs.length) return;
-    const u = range(p, WINDOW[0], WINDOW[1]) * legs.length;
-    const active = clamp(Math.floor(u), 0, legs.length - 1);
+    const q = range(p, WINDOW[0], WINDOW[1]);
+    const u = trailU(q);
+    // o texto do passo 2 fica enquanto o bebê está sentado
+    const stepU = q < 0.5 ? Math.min(u, 1.999) : u;
+    const active = clamp(Math.floor(stepU), 0, legs.length - 1);
+    const at = clamp(Math.floor(u), 0, legs.length - 1);
     legs.forEach((path, i) => {
-      const k = easeOutCubic(clamp(u - i));
+      const k = smoothstep(clamp(u - i));
       path.style.strokeDashoffset = String(1 - k);
-      if (i === active) placeBaby(path, k, u);
+      if (i === at) placeBaby(path, k, u, q);
       marks[i].classList.toggle('is-on', u >= i + 0.98);
     });
     if (active !== current) {

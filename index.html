@@ -121,7 +121,7 @@
             <g class="trail__marks"></g>
             <g class="trail__rider" aria-hidden="true">
               <!-- bebê engatinhando: origem no chão, de frente para a direita -->
-              <g class="baby" data-baby>
+              <g class="baby" data-pose="crawl">
                 <ellipse class="baby__shadow" cx="0" cy="1" rx="26" ry="4" />
                 <g data-limb="leg-b"><rect x="-17" y="-16" width="9" height="16" rx="4.5" class="skin-dk" /><rect x="-31" y="-6" width="20" height="7" rx="3.5" class="skin-dk" /></g>
                 <g data-limb="arm-b"><rect x="9" y="-20" width="7" height="20" rx="3.5" class="skin-dk" /></g>
@@ -137,6 +137,42 @@
                   <path d="M28 -27.5 Q30 -25.5 32 -27.5" class="smile" />
                 </g>
                 <g data-limb="arm-f"><rect x="13" y="-21" width="7" height="21" rx="3.5" class="skin" /></g>
+              </g>
+              <!-- sentado (passo 2) -->
+              <g class="baby" data-pose="sit" opacity="0">
+                <ellipse class="baby__shadow" cx="6" cy="1" rx="22" ry="4" />
+                <rect x="-2" y="-11" width="24" height="8" rx="4" class="skin-dk" />
+                <ellipse cx="-2" cy="-10" rx="11" ry="9" class="onesie-dk" />
+                <ellipse cx="0" cy="-25" rx="11" ry="14" class="onesie" />
+                <rect x="0" y="-8" width="26" height="8" rx="4" class="skin" />
+                <g data-limb="s-arm-b"><rect x="-1" y="-33" width="7" height="18" rx="3.5" class="skin-dk" /></g>
+                <g class="baby__head">
+                  <circle cx="3" cy="-48" r="12.5" class="skin" />
+                  <path d="M-6 -55 Q0 -64 10 -59 Q6 -61 3 -57 Q0 -60 -6 -55Z" class="hair" />
+                  <circle cx="-2" cy="-47" r="3" class="skin-dk" />
+                  <circle cx="9" cy="-49" r="1.7" class="eye" />
+                  <circle cx="7" cy="-43.5" r="2.6" class="cheek" />
+                  <path d="M10 -44.5 Q12 -42.5 14 -44.5" class="smile" />
+                </g>
+                <g data-limb="s-arm-f"><rect x="1" y="-33" width="7" height="18" rx="3.5" class="skin" /></g>
+              </g>
+              <!-- em pé, andando (passos 3 e 4) -->
+              <g class="baby" data-pose="walk" opacity="0">
+                <ellipse class="baby__shadow" cx="0" cy="1" rx="16" ry="3.5" />
+                <g data-limb="w-leg-b"><rect x="-4" y="-22" width="8" height="23" rx="4" class="skin-dk" /><rect x="-4" y="-4" width="12" height="5" rx="2.5" class="skin-dk" /></g>
+                <g data-limb="w-arm-b"><rect x="-2.5" y="-42" width="6.5" height="17" rx="3.25" class="skin-dk" /></g>
+                <ellipse cx="-1" cy="-25" rx="11" ry="8" class="onesie-dk" />
+                <ellipse cx="0" cy="-36" rx="10.5" ry="13" class="onesie" />
+                <g data-limb="w-leg-f"><rect x="-4" y="-22" width="8" height="23" rx="4" class="skin" /><rect x="-4" y="-4" width="12" height="5" rx="2.5" class="skin" /></g>
+                <g class="baby__head">
+                  <circle cx="2" cy="-60" r="12.5" class="skin" />
+                  <path d="M-7 -67 Q-1 -76 9 -71 Q5 -73 2 -69 Q-1 -72 -7 -67Z" class="hair" />
+                  <circle cx="-3" cy="-59" r="3" class="skin-dk" />
+                  <circle cx="8" cy="-61" r="1.7" class="eye" />
+                  <circle cx="6" cy="-55.5" r="2.6" class="cheek" />
+                  <path d="M9 -56.5 Q11 -54.5 13 -56.5" class="smile" />
+                </g>
+                <g data-limb="w-arm-f"><rect x="-1" y="-42" width="6.5" height="17" rx="3.25" class="skin" /></g>
               </g>
             </g>
           </svg>
