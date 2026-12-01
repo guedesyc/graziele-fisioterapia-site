@@ -15,6 +15,11 @@
   --pink: #f3b9c6;          /* rosa do banner */
   --pink-soft: #fbe4ea;
   --pink-ink: #c0587a;      /* rosa para texto (contraste) */
+  /* pastéis do banner: fundo suave · cor viva · tinta para texto */
+  --p-pink: #fbe2e8;   --c-pink: #f3b9c6;   --i-pink: #c0587a;
+  --p-blue: #e1eff8;   --c-blue: #a9d4ec;   --i-blue: #3d7ca3;
+  --p-yellow: #fcf1d4; --c-yellow: #f4cf72; --i-yellow: #9a6f0f;
+  --p-green: #e5efdc;  --c-green: #b3d19c;  --i-green: #4f7a3a;
   --dark: #0e1b1a;          /* tinta, faixa de contato */
   --dark-soft: rgba(238, 233, 224, 0.7);
   --on-dark: #eee9e0;
@@ -454,7 +459,58 @@ em {
 .quote::before { content: '“'; position: absolute; top: 10px; left: 24px; font-family: var(--font-serif); font-size: 72px; line-height: 1; color: var(--pink); }
 .quote__who { color: var(--pink-ink); }
 .rider__halo { fill: var(--pink); opacity: 0.55; }
-.bars li.is-on:last-of-type, .bars li.is-on + li.is-on + li.is-on + li.is-on { background: var(--pink-ink); }
 .faq summary::after { border-color: var(--pink-ink); }
 .contact em, .eyebrow--light { color: #f6c3cf; }
 .btn--ghost:hover { background: var(--pink-soft); }
+
+/* ---------- paleta pastel do banner ---------- */
+/* faixa de fundo de largura total */
+.band { position: relative; isolation: isolate; }
+.band::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 50%;
+  margin: 0 -50vw; background: var(--p-blue);
+}
+.band--blue .points { border-top-color: rgba(61, 124, 163, 0.18); }
+.band--blue .points li + li { border-color: rgba(61, 124, 163, 0.18); }
+
+/* cartões de atuação: um pastel para cada */
+.card:nth-child(1) { background: var(--p-pink); }
+.card:nth-child(2) { background: var(--p-blue); }
+.card:nth-child(3) { background: var(--p-yellow); }
+.card:nth-child(4) { background: var(--p-green); }
+.card .card__icon, .card:nth-child(even) .card__icon { background: rgba(255, 255, 255, 0.7); }
+.card:nth-child(1) .card__icon { stroke: var(--i-pink); }
+.card:nth-child(2) .card__icon { stroke: var(--i-blue); }
+.card:nth-child(3) .card__icon { stroke: var(--i-yellow); }
+.card:nth-child(4) .card__icon { stroke: var(--i-green); }
+
+/* números de "O que muda na prática" */
+.points li:nth-child(1) .points__n { color: var(--i-pink); }
+.points li:nth-child(2) .points__n { color: var(--i-blue); }
+.points li:nth-child(3) .points__n { color: var(--i-yellow); }
+.points li:nth-child(4) .points__n { color: var(--i-green); }
+
+/* trilha: cada etapa acende com sua cor */
+.mark.is-on .mark__num { fill: var(--ink); }
+.mark.is-on:nth-of-type(1) .mark__ring { fill: var(--c-pink); stroke: var(--c-pink); }
+.mark.is-on:nth-of-type(2) .mark__ring { fill: var(--c-blue); stroke: var(--c-blue); }
+.mark.is-on:nth-of-type(3) .mark__ring { fill: var(--c-yellow); stroke: var(--c-yellow); }
+.mark.is-on:nth-of-type(4) .mark__ring { fill: var(--c-green); stroke: var(--c-green); }
+.bars li.is-on:nth-child(1) { background: var(--c-pink); }
+.bars li.is-on:nth-child(2) { background: var(--c-blue); }
+.bars li.is-on:nth-child(3) { background: var(--c-yellow); }
+.bars li.is-on:nth-child(4) { background: var(--c-green); }
+
+/* depoimentos */
+.quote:nth-child(1) { background: var(--p-pink); }
+.quote:nth-child(2) { background: var(--p-blue); }
+.quote:nth-child(3) { background: var(--p-yellow); }
+.quote:nth-child(2)::before { color: var(--c-blue); }
+.quote:nth-child(3)::before { color: var(--c-yellow); }
+.quote:nth-child(2) .quote__who { color: var(--i-blue); }
+.quote:nth-child(3) .quote__who { color: var(--i-yellow); }
+
+/* dúvidas: setas alternam */
+.faq details:nth-child(4n+2) summary::after { border-color: var(--i-blue); }
+.faq details:nth-child(4n+3) summary::after { border-color: var(--i-yellow); }
+.faq details:nth-child(4n) summary::after { border-color: var(--i-green); }
