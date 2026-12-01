@@ -538,3 +538,28 @@ em {
 .wl--blue { color: var(--c-blue); }
 .wl--yellow { color: var(--c-yellow); }
 .wl--green { color: var(--c-green); }
+
+/* ---------- fontes no estilo do logo ----------
+   Fredoka (títulos, arredondada como o letreiro) + Nunito (texto) */
+:root {
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-text: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Nunito', system-ui, sans-serif;
+  --font-serif: 'Fredoka', 'Nunito', system-ui, sans-serif;
+}
+body { letter-spacing: 0; }
+.display, .h2, h3, .step__title, .nav__brand, .btn, .faq summary, .wordmark, .contact__info dd {
+  font-family: var(--font-display);
+}
+.display, .h2 { font-weight: 500; letter-spacing: -0.01em; }
+.display { line-height: 1.02; }
+.h2 { line-height: 1.05; }
+h3, .step__title, .faq summary { font-weight: 500; letter-spacing: 0; }
+em { font-style: normal; font-weight: 600; letter-spacing: 0; }
+.display em, .h2 em { font-size: 1em; }
+.eyebrow, .readout, .points__n, .quote__who, .slot__label, .mark__label, .mark__num, .contact__info dt, .placeholder {
+  font-weight: 700; letter-spacing: 0.16em;
+}
+.wordmark { font-weight: 600; letter-spacing: 0; }
+.btn { font-weight: 500; letter-spacing: 0.01em; }
+.quote::before { font-family: Georgia, serif; }
