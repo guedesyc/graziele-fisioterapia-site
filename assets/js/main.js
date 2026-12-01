@@ -78,8 +78,6 @@
     const atContact = contact.getBoundingClientRect().top < vh * 0.85;
     const on = pastHero && !atContact;
     if (on !== waOn) { waOn = on; waFloat.classList.toggle('is-on', on); }
-    const dark = contact.getBoundingClientRect().top < 60;
-    if (dark !== navDark) { navDark = dark; nav.classList.toggle('is-dark', dark); }
   });
 
   /* ---------- relógio de Salvador ---------- */

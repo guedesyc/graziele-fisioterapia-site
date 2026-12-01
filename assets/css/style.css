@@ -521,3 +521,20 @@ em {
 .baby .cheek { fill: var(--c-pink); opacity: 0.85; }
 .baby .smile { fill: none; stroke: #1c2626; stroke-width: 1.4; stroke-linecap: round; }
 .baby__shadow { fill: #1c2626; opacity: 0.1; }
+
+/* ---------- contato no mesmo fundo da página ---------- */
+.contact { background: var(--ground); color: var(--ink); }
+.contact .eyebrow--light { color: var(--accent); }
+.h2--light { color: var(--ink); }
+.contact .h2 em { color: var(--i-pink); }
+.lead--light { color: var(--ink-soft); }
+.contact__info { border-top-color: var(--line); }
+.contact__info dt { color: var(--ink-faint); }
+.contact__info a { border-bottom-color: var(--line); }
+.footer { border-top-color: var(--line); color: var(--ink-soft); }
+/* assinatura: cada letra num pastel do logo */
+.wordmark { color: inherit; }
+.wl--pink { color: var(--c-pink); }
+.wl--blue { color: var(--c-blue); }
+.wl--yellow { color: var(--c-yellow); }
+.wl--green { color: var(--c-green); }
