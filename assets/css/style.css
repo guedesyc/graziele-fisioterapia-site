@@ -514,3 +514,14 @@ em {
 .faq details:nth-child(4n+2) summary::after { border-color: var(--i-blue); }
 .faq details:nth-child(4n+3) summary::after { border-color: var(--i-yellow); }
 .faq details:nth-child(4n) summary::after { border-color: var(--i-green); }
+
+/* ---------- bebê engatinhando na trilha ---------- */
+.baby .skin { fill: #c98b62; }
+.baby .skin-dk { fill: #a9704b; }
+.baby .onesie { fill: var(--c-blue); }
+.baby .onesie-dk { fill: var(--c-pink); }
+.baby .hair { fill: #3a2a22; }
+.baby .eye { fill: #1c2626; }
+.baby .cheek { fill: var(--c-pink); opacity: 0.85; }
+.baby .smile { fill: none; stroke: #1c2626; stroke-width: 1.4; stroke-linecap: round; }
+.baby__shadow { fill: #1c2626; opacity: 0.1; }

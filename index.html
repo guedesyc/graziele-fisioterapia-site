@@ -119,7 +119,26 @@
             <g class="trail__ghost" fill="none"></g>
             <g class="trail__legs" fill="none"></g>
             <g class="trail__marks"></g>
-            <g class="trail__rider" aria-hidden="true"><circle r="16" class="rider__halo" /><circle r="6" class="rider__dot" /></g>
+            <g class="trail__rider" aria-hidden="true">
+              <!-- bebê engatinhando: origem no chão, de frente para a direita -->
+              <g class="baby" data-baby>
+                <ellipse class="baby__shadow" cx="0" cy="1" rx="26" ry="4" />
+                <g data-limb="leg-b"><rect x="-17" y="-16" width="9" height="16" rx="4.5" class="skin-dk" /><rect x="-31" y="-6" width="20" height="7" rx="3.5" class="skin-dk" /></g>
+                <g data-limb="arm-b"><rect x="9" y="-20" width="7" height="20" rx="3.5" class="skin-dk" /></g>
+                <ellipse cx="-2" cy="-21" rx="21" ry="11.5" class="onesie" />
+                <circle cx="-17" cy="-20" r="9.5" class="onesie-dk" />
+                <g data-limb="leg-f"><rect x="-14" y="-16" width="9" height="16" rx="4.5" class="skin" /><rect x="-28" y="-6" width="20" height="7" rx="3.5" class="skin" /></g>
+                <g class="baby__head">
+                  <circle cx="21" cy="-31" r="12.5" class="skin" />
+                  <path d="M12 -38 Q18 -47 28 -42 Q24 -44 21 -40 Q18 -43 12 -38Z" class="hair" />
+                  <circle cx="16" cy="-30" r="3" class="skin-dk" />
+                  <circle cx="27" cy="-32" r="1.7" class="eye" />
+                  <circle cx="25" cy="-26.5" r="2.6" class="cheek" />
+                  <path d="M28 -27.5 Q30 -25.5 32 -27.5" class="smile" />
+                </g>
+                <g data-limb="arm-f"><rect x="13" y="-21" width="7" height="21" rx="3.5" class="skin" /></g>
+              </g>
+            </g>
           </svg>
         </div>
 

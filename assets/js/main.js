@@ -147,6 +147,7 @@
     const w = Math.max(200, box.width);
     const h = Math.max(200, box.height);
     const wide = w > h * 1.1;
+    babyScale = clamp(Math.min(w, h * 1.6) / 760, 0.9, 1.45);
     const pts = LAYOUT[wide ? 'wide' : 'tall'].map(([x, y]) => [x * w, y * h]);
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     gGhost.replaceChildren();
@@ -198,6 +199,38 @@
     redraw();
   }
 
+
+  /* ---------- o bebê: segue a linha, inclina na curva, vira de lado e engatinha ---------- */
+  const babyLimbs = {};
+  rider.querySelectorAll('[data-limb]').forEach((g) => { babyLimbs[g.dataset.limb] = g; });
+  const babyBody = rider.querySelector('[data-baby]');
+  const HIPS = { 'leg-f': [-10, -15], 'leg-b': [-13, -15], 'arm-f': [16, -20], 'arm-b': [12, -20] };
+  let babyScale = 1;
+  let babyDir = 1;
+
+  function placeBaby(path, k, u) {
+    const len = path.getTotalLength();
+    const at = len * k;
+    const pt = path.getPointAtLength(at);
+    const a = path.getPointAtLength(Math.max(0, at - 2));
+    const b = path.getPointAtLength(Math.min(len, at + 2));
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    if (Math.abs(dx) > 0.3) babyDir = dx >= 0 ? 1 : -1;
+    const ang = clamp((Math.atan2(dy, Math.abs(dx) || 0.001) * 180) / Math.PI, -32, 32);
+    rider.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(${babyDir * babyScale} ${babyScale}) rotate(${ang})`);
+    // passos: o ciclo dos membros acompanha a distância percorrida
+    const phase = u * 9 * Math.PI;
+    const s1 = Math.sin(phase) * 20;
+    const set = (name, deg) => {
+      const [x, y] = HIPS[name];
+      babyLimbs[name].setAttribute('transform', `rotate(${deg} ${x} ${y})`);
+    };
+    set('arm-f', s1); set('leg-b', s1);
+    set('arm-b', -s1); set('leg-f', -s1);
+    babyBody.setAttribute('transform', `translate(0 ${-Math.abs(Math.cos(phase)) * 1.6})`);
+  }
+
   function render(p) {
     if (!legs.length) return;
     const u = range(p, WINDOW[0], WINDOW[1]) * legs.length;
@@ -205,10 +238,7 @@
     legs.forEach((path, i) => {
       const k = easeOutCubic(clamp(u - i));
       path.style.strokeDashoffset = String(1 - k);
-      if (i === active) {
-        const pt = path.getPointAtLength(path.getTotalLength() * k);
-        rider.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
-      }
+      if (i === active) placeBaby(path, k, u);
       marks[i].classList.toggle('is-on', u >= i + 0.98);
     });
     if (active !== current) {
