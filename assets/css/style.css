@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Graziele Leite · Fisioterapia Pediátrica
    Paleta e fontes: tudo neste primeiro bloco.
    ============================================================ */
@@ -12,6 +12,9 @@
   --line: rgba(28, 38, 38, 0.12);
   --accent: #2f6b52;        /* o único acento: verde (da porta da foto) */
   --accent-soft: rgba(47, 107, 82, 0.14);
+  --pink: #f3b9c6;          /* rosa do banner */
+  --pink-soft: #fbe4ea;
+  --pink-ink: #c0587a;      /* rosa para texto (contraste) */
   --dark: #0e1b1a;          /* tinta, faixa de contato */
   --dark-soft: rgba(238, 233, 224, 0.7);
   --on-dark: #eee9e0;
@@ -439,3 +442,19 @@ em {
   .js [data-hero], .js [data-reveal] { opacity: 1; transform: none; animation: none; transition: none; }
   .wa-float, .faq summary::after, .art img { transition: none; }
 }
+
+/* ---------- toques de rosa (do banner) ---------- */
+.h2 em { color: var(--pink-ink); }
+.eyebrow .dot { box-shadow: 0 0 0 4px var(--pink-soft); }
+.card__icon { box-sizing: content-box; padding: 12px; border-radius: 50%; background: var(--pink-soft); width: 32px; height: 32px; }
+.card:nth-child(even) .card__icon { background: var(--accent-soft); }
+.points__n { color: var(--pink-ink); }
+.quote { position: relative; }
+.quote { padding-top: 64px; }
+.quote::before { content: '“'; position: absolute; top: 10px; left: 24px; font-family: var(--font-serif); font-size: 72px; line-height: 1; color: var(--pink); }
+.quote__who { color: var(--pink-ink); }
+.rider__halo { fill: var(--pink); opacity: 0.55; }
+.bars li.is-on:last-of-type, .bars li.is-on + li.is-on + li.is-on + li.is-on { background: var(--pink-ink); }
+.faq summary::after { border-color: var(--pink-ink); }
+.contact em, .eyebrow--light { color: #f6c3cf; }
+.btn--ghost:hover { background: var(--pink-soft); }
