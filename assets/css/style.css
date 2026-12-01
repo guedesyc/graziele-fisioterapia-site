@@ -278,6 +278,10 @@ em {
   min-height: 220px; border-radius: var(--radius-card); padding: 26px;
   background: var(--ground-2); box-shadow: inset 0 0 0 1px var(--line);
 }
+.quote { display: grid; align-content: space-between; gap: 24px; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font-size: 17px; line-height: 1.55; }
+.quote__who { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
 .quote--empty {
   position: relative; display: grid; place-items: end start;
   background: transparent; box-shadow: none;
